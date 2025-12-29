@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Hamid Naqibi | Portfolio</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Professional Django Developer Portfolio">
+    <meta name="keywords" content="Django, Python, Portfolio, Web Developer">
+    <meta name="author" content="Hamid Naqibi">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=FINAL">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MyPortfolio</div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/skills/">Skills</a></li>
+            <li><a href="/projects/">Projects</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <a href="/resume/">Resume (EN)</a>
+            <a href="/resume/fa/">رزومه (FA)</a>
+
+        </ul>
+
+        <button id="theme-toggle">🌙</button>
+    </nav>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <script>
+        const toggle = document.getElementById("theme-toggle");
+        const html = document.documentElement;
+
+        toggle.addEventListener("click", () => {
+            if (html.getAttribute("data-theme") === "light") {
+                html.setAttribute("data-theme", "dark");
+                toggle.innerText = "☀️";
+            } else {
+                html.setAttribute("data-theme", "light");
+                toggle.innerText = "🌙";
+            }
+        });
+    </script>
+
+</body>
+
+</html>
